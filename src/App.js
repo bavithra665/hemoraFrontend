@@ -23,34 +23,28 @@ export default function App() {
   return (
     <Router>
       <div>
-
-        {/* HEADER */}
         <header className="header">
           <h1>Hemora</h1>
-
           <nav className="links">
             <Link to="/">Home</Link>
             <Link to="/about">About</Link>
 
-            {/* NOT LOGGED IN */}
             {!isLoggedIn && <Link to="/login">Login</Link>}
             {!isLoggedIn && <Link to="/register">Register</Link>}
 
-            {/* LOGGED IN */}
             {isLoggedIn && <Link to="/donor-register">Donor Register</Link>}
             {isLoggedIn && <Link to="/search-donor">Search Donor</Link>}
             {isLoggedIn && <Link to="/dashboard">Dashboard</Link>}
-            {isLoggedIn && <Link to="/contact">Emergency Contact</Link>}
+            {isLoggedIn && <Link to="/contact">Contact</Link>}
 
             {isLoggedIn && (
-              <button className="logoutBtn" onClick={logout}>
+              <button onClick={logout} className="logoutBtn">
                 Logout
               </button>
             )}
           </nav>
         </header>
 
-        {/* ROUTES */}
         <main style={{ padding: "20px" }}>
           <Routes>
             <Route path="/" element={<Home donors={donorData} />} />
@@ -58,7 +52,6 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
-            {/* PROTECTED ROUTES */}
             <Route
               path="/donor-register"
               element={
@@ -98,7 +91,6 @@ export default function App() {
             <Route path="*" element={<h1>404 - Page Not Found</h1>} />
           </Routes>
         </main>
-
       </div>
     </Router>
   );
